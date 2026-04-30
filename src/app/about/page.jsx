@@ -7,12 +7,12 @@ const AboutPage = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-amber-50 via-white to-amber-100 text-gray-900 flex flex-col">
       {/* Hero Section */}
-      <section className="relative py-20 px-6 text-center overflow-hidden">
+      <section className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 text-center overflow-hidden">
         <div className="absolute top-10 left-10 w-40 h-40 bg-yellow-200 rounded-full blur-3xl opacity-30 animate-float"></div>
         <div className="absolute bottom-10 right-10 w-36 h-36 bg-pink-300 rounded-full blur-2xl opacity-30 animate-float animation-delay-1000"></div>
 
         <motion.h1
-          className="text-5xl md:text-6xl font-extrabold text-amber-900 mb-6"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-amber-900 mb-4 sm:mb-6"
           initial={{ opacity: 0, y: -40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -21,7 +21,7 @@ const AboutPage = () => {
         </motion.h1>
 
         <motion.p
-          className="text-lg md:text-xl max-w-3xl mx-auto text-gray-700 leading-relaxed"
+          className="text-base md:text-lg lg:text-xl max-w-3xl mx-auto text-gray-700 leading-relaxed"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
@@ -32,8 +32,8 @@ const AboutPage = () => {
       </section>
 
       {/* Levels Section */}
-      <section className="px-6 py-16 bg-white shadow-inner">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-10 text-center">
+      <section className="px-4 sm:px-6 py-10 sm:py-12 md:py-16 bg-white shadow-inner">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 md:gap-10 text-center">
           <motion.div
             className="bg-amber-50 p-8 rounded-2xl shadow-md hover:shadow-lg transition-all"
             whileHover={{ scale: 1.05 }}
@@ -61,9 +61,9 @@ const AboutPage = () => {
       </section>
 
       {/* Why Login Section */}
-      <section className="px-6 py-16 text-center bg-amber-50">
-        <h2 className="text-3xl font-bold text-amber-900 mb-6">Why Login? 🔑</h2>
-        <p className="max-w-2xl mx-auto text-lg text-gray-700">
+      <section className="px-4 sm:px-6 py-10 sm:py-12 md:py-16 text-center bg-amber-50">
+        <h2 className="text-2xl sm:text-3xl font-bold text-amber-900 mb-4 sm:mb-6">Why Login? 🔑</h2>
+        <p className="max-w-2xl mx-auto text-base sm:text-lg text-gray-700">
           Logging in allows you to <span className="font-semibold text-amber-700">save your progress</span>,  
           track stars ⭐, and unlock exclusive levels and rewards.  
           Without login, you can still play, but your progress won’t be saved.
@@ -71,7 +71,7 @@ const AboutPage = () => {
       </section>
 
       {/* Developer Section */}
-      <section className="px-6 py-16 text-center bg-gradient-to-r from-amber-100 to-pink-100">
+      <section className="px-4 sm:px-6 py-10 sm:py-12 md:py-16 text-center bg-gradient-to-r from-amber-100 to-pink-100">
         <motion.h2
           className="text-3xl font-bold text-amber-900 mb-6"
           initial={{ opacity: 0, y: 20 }}
@@ -85,7 +85,7 @@ const AboutPage = () => {
           Let’s connect!
         </p>
 
-        <div className="flex justify-center gap-6">
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6">
           <a
             href="https://www.linkedin.com/in/bhanuteja59/"
             target="_blank"

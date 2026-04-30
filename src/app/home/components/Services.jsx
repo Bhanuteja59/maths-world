@@ -22,7 +22,7 @@ const services = [
 
 function Services() {
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-blue-50 to-purple-50 overflow-hidden py-24">
+    <div className="relative bg-gradient-to-b from-blue-50 to-purple-50 overflow-hidden py-12 sm:py-16 md:py-24">
       {/* Floating playful shapes */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-10 left-10 w-36 h-36 bg-pink-300 rounded-full filter blur-3xl opacity-40 animate-float"></div>
@@ -34,21 +34,21 @@ function Services() {
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center mb-16 px-6"
+        className="text-center mb-10 sm:mb-14 md:mb-16 px-4 sm:px-6"
       >
-        <h2 className="text-5xl md:text-6xl font-extrabold text-gray-800 mb-4">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-800 mb-4">
           Our Learning{' '}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
             Services
           </span>
         </h2>
-        <p className="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto">
+        <p className="text-base sm:text-lg md:text-2xl text-gray-700 max-w-3xl mx-auto">
           Fun and interactive ways to boost your math skills
         </p>
       </motion.div>
 
       {/* Services Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto px-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-10 max-w-5xl w-full mx-auto px-4 sm:px-6">
         {services.map((service, i) => (
           <motion.div
             key={i}

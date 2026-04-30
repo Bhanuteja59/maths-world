@@ -18,12 +18,12 @@ export default function Page() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-purple-600 py-20 text-white text-center">
-        <div className="container mx-auto px-6">
-          <h1 className="text-5xl font-bold mb-6 animate-fade-in">
+      <section className="bg-gradient-to-r from-blue-600 to-purple-600 py-12 sm:py-16 md:py-20 text-white text-center">
+        <div className="container mx-auto px-4 sm:px-6">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 animate-fade-in">
             Welcome to Our Learning Platform
           </h1>
-          <p className="text-xl mb-8 animate-fade-in">
+          <p className="text-sm sm:text-base md:text-xl mb-6 sm:mb-8 animate-fade-in">
             Learn, practice, and master new skills with our interactive courses.
           </p>
           <Link href="#">
@@ -35,11 +35,11 @@ export default function Page() {
       </section>
 
       {/* Services Section */}
-      <section className="py-20" id="services">
-        <h2 className="text-3xl font-bold text-center mb-12 text-gray-800 animate-fade-in">
+      <section className="py-12 sm:py-16 md:py-20" id="services">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8 sm:mb-12 text-gray-800 animate-fade-in">
           Our Services
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 px-4 sm:px-6 max-w-6xl mx-auto">
           {[
             { title: "Learn", desc: "Access tutorials.", link: "/services/learn" },
             { title: "Exercise", desc: "Practice exercises.", link: "/services/exercise" },
@@ -63,12 +63,12 @@ export default function Page() {
       </section>
 
       {/* Features Section */}
-      <section className="bg-gray-50 py-20">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-800 animate-fade-in">
+      <section className="bg-gray-50 py-12 sm:py-16 md:py-20">
+        <div className="container mx-auto px-4 sm:px-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8 sm:mb-12 text-gray-800 animate-fade-in">
             Why Choose Us?
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
             {[
               { icon: "📚", title: "Comprehensive Courses", desc: "Learn from industry experts with hands-on projects." },
               { icon: "🎯", title: "Personalized Learning", desc: "Tailored learning paths to suit your goals." },
@@ -89,12 +89,12 @@ export default function Page() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-800 animate-fade-in">
+      <section className="py-12 sm:py-16 md:py-20">
+        <div className="container mx-auto px-4 sm:px-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8 sm:mb-12 text-gray-800 animate-fade-in">
             What Our Users Say
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
             {[
               { name: "John Doe", review: "This platform helped me land my dream job!", avatar: "👨‍💻" },
               { name: "Jane Smith", review: "The courses are well-structured and easy to follow.", avatar: "👩‍🎓" },

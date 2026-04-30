@@ -197,6 +197,34 @@ export default function QuizPageAdvanced() {
     return () => clearTimeout(t);
   }, [quizStarted, quizOver, timeLeft]);
 
+  const saveFinalScore = async () => {
+    const token = localStorage.getItem("jwt");
+    if (!token) return;
+
+    try {
+      const API_URL = process.env.NEXT_PUBLIC_API_BASE || "https://maths-world-backend.vercel.app";
+      await fetch(`${API_URL}/user/score`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          difficulty: difficulty.toLowerCase(),
+          score: score,
+        }),
+      });
+    } catch (err) {
+      console.error("Failed to save score:", err);
+    }
+  };
+
+  useEffect(() => {
+    if (quizOver) {
+      saveFinalScore();
+    }
+  }, [quizOver]);
+
   // Start quiz
   function startQuiz() {
     setScore(0);
@@ -325,19 +353,18 @@ export default function QuizPageAdvanced() {
   return (
     <div className="quiz-app fluid-container" style={{ background: "radial-gradient(circle,rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%)  " }}>
       <AnimatePresence>{confettiOn && <Confetti numberOfPieces={220} recycle={false} />}</AnimatePresence>
-      <br />
       <nav className="navbar navbar-expand-lg navbar-dark shadow-sm" style={{ background: "rgba(0,0,0,0.2)", backdropFilter: "blur(10px)" }}>
-        <div className="container">
+        <div className="container-fluid px-3">
           <a className="navbar-brand text-white fw-bold d-flex align-items-center" href="#">
-            <div className="bg-white rounded-circle p-2 me-2" style={{ width: "40px", height: "40px" }}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#667eea" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <div className="bg-white rounded-circle p-2 me-2 flex-shrink-0" style={{ width: "36px", height: "36px" }}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#667eea" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
               </svg>
             </div>
-            Quiz Mastery 
+            <span className="d-none d-sm-inline">Quiz Mastery</span>
           </a>
-          <div className="d-flex gap-2">
+          <div className="d-flex gap-2 flex-wrap justify-content-end">
             <span className="badge bg-light text-dark" style={{ backgroundColor: "rgba(255,255,255,0.9)" }}>Difficulty: {DIFFICULTY[difficulty].name}</span>
             <span className="badge bg-light text-dark" style={{ backgroundColor: "rgba(255,255,255,0.9)" }}>Mode: {mode}</span>
           </div>

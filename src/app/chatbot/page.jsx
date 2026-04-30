@@ -21,7 +21,7 @@ export default function ChatbotWidget() {
       const token = localStorage.getItem("jwt");
       if (!token) return null;
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/user/me`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/user/me`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) return null;

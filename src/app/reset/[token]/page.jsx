@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, use } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 
 export default function ResetPassword({ params }) {
   const router = useRouter();
-  const { token } = params; // dynamic route token
+  const { token } = use(params);
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState("");
   const [loading, setLoading] = useState(false);

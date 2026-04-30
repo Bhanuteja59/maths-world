@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 export default function loading() {
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-gradient-to-br from-blue-900 via-purple-800 to-pink-700 z-50">
+    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-900 via-purple-800 to-pink-700 z-50 overflow-hidden">
       {/* Animated math symbols floating in background */}
       {['+', '−', '×', '÷', 'π', '=', '√'].map((symbol, index) => (
         <motion.div

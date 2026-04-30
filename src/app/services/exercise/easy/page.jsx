@@ -9,7 +9,7 @@ import { AiOutlineCheckCircle } from "react-icons/ai";
 import { FaStar } from "react-icons/fa";
 import Loading from "../loading";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_BASE || "";
 
 // ✅ Custom Progress bar (animated)
 function Progress({ value = 0 }) {
@@ -239,7 +239,7 @@ export default function EasyPage() {
         </div>
 
         {/* Scorecard */}
-        <div className="bg-white rounded-3xl shadow-xl p-6 border-4 border-pink-300 flex flex-col gap-6 sticky top-6 h-fit">
+        <div className="bg-white rounded-3xl shadow-xl p-6 border-4 border-pink-300 flex flex-col gap-6 lg:sticky lg:top-6 h-fit">
           {/* Stars */}
           <motion.div
             initial={{ scale: 0.9 }}

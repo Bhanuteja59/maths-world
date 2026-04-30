@@ -26,7 +26,7 @@ const levels = [
 
 function LevelSelection() {
   return (
-    <div className="min-h-screen relative bg-gradient-to-b from-blue-50 to-purple-50 overflow-hidden flex flex-col items-center py-20">
+    <div className="relative bg-gradient-to-b from-blue-50 to-purple-50 overflow-hidden flex flex-col items-center py-12 sm:py-16 md:py-20">
       
       {/* Floating playful shapes */}
       <div className="absolute inset-0 pointer-events-none">
@@ -39,22 +39,22 @@ function LevelSelection() {
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center mb-16 px-6"
+        className="text-center mb-10 sm:mb-14 md:mb-16 px-4 sm:px-6"
       >
-        <h1 className="text-5xl md:text-6xl font-extrabold text-gray-800 mb-4">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-800 mb-4">
           Choose Your{' '}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
             Math Level
           </span>{' '}
           <GiPartyPopper className="inline-block ml-2 animate-bounce" />
         </h1>
-        <p className="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto">
+        <p className="text-base sm:text-lg md:text-2xl text-gray-700 max-w-3xl mx-auto">
           Learn with fun colors, playful animations, and engaging challenges!
         </p>
       </motion.div>
 
       {/* Level Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto px-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 md:gap-10 max-w-6xl w-full mx-auto px-4 sm:px-6">
         {levels.map((level, i) => (
           <motion.div
             key={i}

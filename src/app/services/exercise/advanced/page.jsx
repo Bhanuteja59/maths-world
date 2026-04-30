@@ -24,7 +24,7 @@ function Progress({ value = 0 }) {
   );
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_BASE || "";
 
 // Generate advanced math problem
 const generateAdvancedProblem = () => {
