@@ -2,6 +2,11 @@ import { Inter, Roboto_Mono } from "next/font/google"; // Use valid Google Fonts
 import "./globals.css";
 import 'bootstrap/dist/css/bootstrap.min.css';
 
+export const metadata = {
+  title: "Maths World | Learn Math with Fun",
+  description: "Where numbers come alive and equations tell stories. Join our adventure with games, puzzles, and rewards!",
+};
+
 // Define font variables
 const inter = Inter({
   variable: "--font-inter",
@@ -21,12 +26,6 @@ export default function RootLayout({ children }) {
         <meta name="google-site-verification" 
         content="WF2XUxGii2MkY2Ltao10yC2dsAichcRx64AU3siGsQc" />
 
-        {/* Google AdSense Auto Ads */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4924339114528326"
-          crossOrigin="anonymous"
-        ></script>
       </head>
       <body className={`${inter.variable} ${robotoMono.variable} antialiased`}>
         {children}

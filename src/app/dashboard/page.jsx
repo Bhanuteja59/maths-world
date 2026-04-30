@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import Loading from "../levels/loading";
 import Link from "next/link";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:5000";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -59,12 +59,12 @@ export default function DashboardPage() {
   const scorePct = (score) => Math.min(100, (score / 100) * 100);
 
   return (
-    <div className="bg-gradient-to-br from-green-100 via-blue-100 to-purple-100 min-h-screen px-4 py-12">
+    <div className="bg-gradient-to-br from-green-100 via-blue-100 to-purple-100 min-h-screen px-4 py-6 sm:py-10">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8"
+        className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
       >
         {/* Profile & Scores */}
         <div className="bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center text-center">

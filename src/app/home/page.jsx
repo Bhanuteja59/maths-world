@@ -14,14 +14,6 @@ import LevelSelection from "./components/LevelSelection";
 
 const Page = () => {
 
-  useEffect(() => {
-  if (!sessionStorage.getItem("reloaded")) {
-    sessionStorage.setItem("reloaded", "true");
-    window.location.reload();
-  }
-}, []);
-
-
   const socialLinks = [
     {
       label: "LinkedIn",
@@ -101,7 +93,7 @@ const Page = () => {
   }
 
   return (
-    <div className="container-fluid">
+    <div className="container-fluid pt-16">
       <Navbar />
       <HeroSection />
       <LevelSelection />
@@ -109,14 +101,14 @@ const Page = () => {
       <CustomerReview />
 
       {/* Footer with Social Links */}
-      <footer className="bg-amber-50 text-amber-900 py-16 px-6 relative overflow-hidden">
+      <footer className="bg-amber-50 text-amber-900 py-10 sm:py-14 md:py-16 px-4 sm:px-6 relative overflow-hidden">
         {/* Floating playful shapes */}
         <div className="absolute top-0 left-10 w-32 h-32 bg-yellow-200 rounded-full filter blur-3xl opacity-30 animate-float"></div>
         <div className="absolute bottom-10 right-10 w-28 h-28 bg-pink-200 rounded-full filter blur-2xl opacity-25 animate-float animation-delay-1000"></div>
 
         <div className="container mx-auto text-center z-10 relative">
-          <h3 className="text-2xl font-bold mb-6">Connect With Developer</h3>
-          <div className="flex justify-center gap-6">
+          <h3 className="text-xl sm:text-2xl font-bold mb-5 sm:mb-6">Connect With Developer</h3>
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
             {socialLinks.map((link) => (
               <motion.a
                 key={link.label}

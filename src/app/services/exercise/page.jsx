@@ -7,21 +7,21 @@ import { motion } from "framer-motion";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 flex items-center justify-center p-4">
-      <motion.div 
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 flex items-center justify-center p-4 sm:p-6">
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="text-center max-w-4xl mx-auto"
+        className="text-center max-w-4xl w-full mx-auto"
       >
-        <h1 className="text-5xl md:text-6xl font-bold text-gray-800 mb-6">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4 sm:mb-6">
           Math <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Practice</span>
         </h1>
-        <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg md:text-xl text-gray-600 mb-8 sm:mb-10 max-w-2xl mx-auto">
           Sharpen your math skills with fun, interactive exercises. Choose your difficulty level and start learning!
         </p>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-12">
           <motion.div
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
