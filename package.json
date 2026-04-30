@@ -8,6 +8,15 @@
     "start": "next start",
     "lint": "next lint"
   },
+  "overrides": {
+    "next": "16.2.4",
+    "braces": "^3.0.3",
+    "cookie": "^0.7.0",
+    "json5": "^2.2.3",
+    "loader-utils": "^2.0.4",
+    "postcss": "^8.5.10",
+    "devalue": "^5.6.4"
+  },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
@@ -21,7 +30,7 @@
     "framer-motion": "^12.23.13",
     "lucide-react": "^0.539.0",
     "motion": "^12.5.0",
-    "next": "15.2.1",
+    "next": "16.2.4",
     "openai": "^5.16.0",
     "react": "^19.0.0",
     "react-bootstrap": "^2.10.10",
@@ -43,8 +52,8 @@
     "autoprefixer": "^10.4.21",
     "daisyui": "^5.0.9",
     "eslint": "^9.25.1",
-    "eslint-config-next": "15.2.1",
-    "postcss": "^8.5.3",
+    "eslint-config-next": "16.2.4",
+    "postcss": "^8.5.10",
     "tailwindcss": "^4.0.15",
     "typescript": "^5"
   }
