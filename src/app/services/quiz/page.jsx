@@ -210,8 +210,8 @@ export default function QuizPageAdvanced() {
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
-          level: difficulty.toLowerCase(),
-          stars: score,
+          difficulty: difficulty.toLowerCase(),
+          score: score,
         }),
       });
     } catch (err) {
