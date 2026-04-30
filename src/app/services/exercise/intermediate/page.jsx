@@ -8,6 +8,8 @@ import { AiOutlineCheckCircle } from "react-icons/ai";
 import { FaStar } from "react-icons/fa"; // attractive star icon
 import Loading from "../loading";
 
+const API_URL = process.env.NEXT_PUBLIC_API_BASE || "";
+
 // ✅ Custom Progress component
 function Progress({ value = 0 }) {
   return (
@@ -101,6 +103,27 @@ export default function IntermediatePage() {
     setIsCorrect(false);
   };
 
+  const saveStars = async (newStars) => {
+    try {
+      const token = localStorage.getItem("jwt");
+      if (!token) return;
+      await fetch(`${API_URL}/user/score`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          difficulty: "medium",
+          score: newStars,
+          label: "Intermediate Level",
+        }),
+      });
+    } catch (err) {
+      console.error("Failed to save stars:", err);
+    }
+  };
+
   const checkAnswer = () => {
     if (answer === "") return;
 
@@ -118,6 +141,7 @@ export default function IntermediatePage() {
       if (newStars > stars) {
         setStars(newStars);
         setStarAnimation(true);
+        saveStars(newStars);
         setShowConfetti(true);
         setTimeout(() => setShowConfetti(false), 3000);
         setTimeout(() => setStarAnimation(false), 2000);
@@ -221,7 +245,7 @@ export default function IntermediatePage() {
         </div>
 
         {/* Right Section: Score / Progress */}
-        <div className="bg-white rounded-3xl shadow-xl p-6 border-4 border-yellow-300 flex flex-col gap-6 justify-start sticky top-6 h-fit">
+        <div className="bg-white rounded-3xl shadow-xl p-6 border-4 border-yellow-300 flex flex-col gap-6 justify-start lg:sticky lg:top-6 h-fit">
           
           {/* Stars */}
           <motion.div

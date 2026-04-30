@@ -4,7 +4,7 @@ export default function Layout({ children }) {
   return (
     <>
       <Header />
-      <main className="fluid-container mt-5">{children}</main>
+      <main className="fluid-container pt-16">{children}</main>
     </>
   );
 }

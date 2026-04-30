@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 export async function POST(req) {
   const client = new OpenAI({
-    baseURL: "https://router.huggingface.co/v1",
+    baseURL: process.env.CHAT_MODEL_BASE_URL,
     apiKey: process.env.HF_TOKEN,
   });
 
@@ -13,7 +13,7 @@ export async function POST(req) {
     const { message } = await req.json();
 
     const completion = await client.chat.completions.create({
-      model: "openai/gpt-oss-20b:together",
+      model: process.env.CHAT_MODEL_NAME,
       messages: [{ role: "user", content: message }],
     });
 

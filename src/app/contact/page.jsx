@@ -71,13 +71,13 @@ const Page = () => {
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-amber-50 to-white">
       {/* Hero Section */}
-      <section className="relative flex flex-col items-center justify-center text-center py-24 px-6 overflow-hidden">
+      <section className="relative flex flex-col items-center justify-center text-center py-14 sm:py-20 md:py-24 px-4 sm:px-6 overflow-hidden">
         {/* Floating shapes */}
         <div className="absolute top-10 left-20 w-40 h-40 bg-yellow-200 rounded-full blur-3xl opacity-30 animate-float"></div>
         <div className="absolute bottom-20 right-20 w-32 h-32 bg-pink-300 rounded-full blur-2xl opacity-30 animate-float animation-delay-1000"></div>
 
         <motion.h1
-          className="text-5xl md:text-6xl font-extrabold text-amber-900 mb-6"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-amber-900 mb-4 sm:mb-6"
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -86,7 +86,7 @@ const Page = () => {
         </motion.h1>
 
         <motion.p
-          className="text-xl md:text-2xl text-gray-700 max-w-2xl mb-8"
+          className="text-base sm:text-lg md:text-2xl text-gray-700 max-w-2xl mb-6 sm:mb-8"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
@@ -96,7 +96,7 @@ const Page = () => {
         </motion.p>
 
         {/* Social Links */}
-        <div className="flex gap-6">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
           {socialLinks.map((link) => (
             <motion.a
               key={link.label}
@@ -115,7 +115,7 @@ const Page = () => {
       </section>
 
       {/* About Section */}
-      <section className="px-6 py-16 bg-amber-50">
+      <section className="px-4 sm:px-6 py-10 sm:py-12 md:py-16 bg-amber-50">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-amber-800 mb-6">About Me</h2>
           <p className="text-lg text-gray-700 leading-relaxed">
