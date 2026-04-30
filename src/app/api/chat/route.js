@@ -1,17 +1,21 @@
 import { NextResponse } from "next/server";
 import { OpenAI } from "openai";
 
-const client = new OpenAI({
-  baseURL: "https://router.huggingface.co/v1",
-  apiKey: process.env.NEXT_PUBLIC_HF_TOKEN,
-});
-
 export async function POST(req) {
   try {
     const { message } = await req.json();
 
+    if (!process.env.HF_TOKEN) {
+      throw new Error("HF_TOKEN environment variable is missing");
+    }
+
+    const client = new OpenAI({
+      baseURL: process.env.CHAT_MODEL_BASE_URL || "https://router.huggingface.co/v1",
+      apiKey: process.env.HF_TOKEN,
+    });
+
     const completion = await client.chat.completions.create({
-      model: "openai/gpt-oss-20b:together",
+      model: process.env.CHAT_MODEL_NAME || "openai/gpt-oss-20b:together",
       messages: [{ role: "user", content: message }],
     });
 
