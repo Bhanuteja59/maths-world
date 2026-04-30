@@ -20,4 +20,4 @@ export async function POST(req) {
     console.error(err);
     return NextResponse.json({ response: "❌ Failed to get a response." }, { status: 500 });
   }
-}
+}  
