@@ -3,7 +3,7 @@ import { OpenAI } from "openai";
 
 const client = new OpenAI({
   baseURL: "https://router.huggingface.co/v1",
-  apiKey: process.env.NEXT_PUBLIC_HF_TOKEN,
+  apiKey: process.env.HF_TOKEN,
 });
 
 export async function POST(req) {
